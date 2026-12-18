@@ -12,7 +12,7 @@
 
 <article id="en" lang="en">
 <h1>Bimmapp Privacy Policy</h1>
-<p class="date">Effective 2 December 2026</p>
+<p class="date">Effective 18 December 2026</p>
 
 <p>Bimmapp is a free app for owners of BMW cars. It shows the known weak points of a car for its mileage, service intervals, reminders and a calendar for the car. This policy explains what data leaves your phone, why, and what rights you have.</p>
 
@@ -32,8 +32,9 @@
 
 <h2>Data that leaves your phone</h2>
 
-<h3>1. VIN decoding (NHTSA, USA)</h3>
-<p>When you add a car, the app sends its VIN directly to the public vehicle decoding service of the U.S. National Highway Traffic Safety Administration (vpic.nhtsa.dot.gov) to learn the model and year. Nothing else is sent. NHTSA's own privacy policy applies: <a href="https://www.nhtsa.gov/about-nhtsa/privacy-policy">nhtsa.gov/about-nhtsa/privacy-policy</a>.</p>
+<h3>1. VIN decoding and recalls (NHTSA, USA)</h3>
+<p>When you add a car, the app sends its VIN directly to the public vehicle decoding service of the U.S. National Highway Traffic Safety Administration (vpic.nhtsa.dot.gov) to learn the model and year. If NHTSA could not answer then and the car is a US-spec car, the app sends the VIN once more later, to find recall campaigns. Nothing else is sent. NHTSA's own privacy policy applies: <a href="https://www.nhtsa.gov/about-nhtsa/privacy-policy">nhtsa.gov/about-nhtsa/privacy-policy</a>.</p>
+<p>For a US-spec car, the app also sends NHTSA's recalls service (api.nhtsa.gov) the make, model and year, never the VIN, to list recall campaigns for that model, at most once a day or when you tap Update. To check your VIN against them, the app copies the VIN to the clipboard and opens nhtsa.gov, where you paste it yourself.</p>
 
 <h3>2. Type-code reference (our server, Supabase, EU)</h3>
 <p>To recognise cars better, the app sends our server 4 characters of the VIN (the type code, which identifies the model and engine, not your car), the model it was matched to, the drive (sDrive or xDrive) when it is known, whether the match came from decoding or from your choice, and a random device ID created by the app. This builds a shared reference table. When a car is not recognised from its VIN, the app also asks the server about those 4 characters, without the device ID. It contains no VIN, no name and nothing that identifies you directly. We keep it as long as the reference table is in use.</p>
@@ -64,7 +65,7 @@
 
 <article id="ru" lang="ru">
 <h1>Политика конфиденциальности Bimmapp</h1>
-<p class="date">Действует со 2 декабря 2026 года</p>
+<p class="date">Действует с 18 декабря 2026 года</p>
 
 <p>Bimmapp — бесплатное приложение для владельцев BMW. Оно показывает типовые слабые места машины на её пробеге, интервалы ТО, напоминания и календарь машины. Здесь написано, какие данные уходят с телефона, зачем и какие у вас права.</p>
 
@@ -84,8 +85,9 @@
 
 <h2>Что уходит с телефона</h2>
 
-<h3>1. Расшифровка VIN (NHTSA, США)</h3>
-<p>Когда вы добавляете машину, приложение отправляет её VIN напрямую в открытый сервис расшифровки Национальной администрации безопасности дорожного движения США (vpic.nhtsa.dot.gov), чтобы узнать модель и год. Больше ничего не отправляется. Действует политика NHTSA: <a href="https://www.nhtsa.gov/about-nhtsa/privacy-policy">nhtsa.gov/about-nhtsa/privacy-policy</a>.</p>
+<h3>1. Расшифровка VIN и отзывные кампании (NHTSA, США)</h3>
+<p>Когда вы добавляете машину, приложение отправляет её VIN напрямую в открытый сервис расшифровки Национальной администрации безопасности дорожного движения США (vpic.nhtsa.dot.gov), чтобы узнать модель и год. Если NHTSA тогда не ответила, а машина версии США, приложение позже отправит VIN ещё раз, чтобы найти отзывные кампании. Больше ничего не отправляется. Действует политика NHTSA: <a href="https://www.nhtsa.gov/about-nhtsa/privacy-policy">nhtsa.gov/about-nhtsa/privacy-policy</a>.</p>
+<p>Для машины версии США приложение также отправляет в сервис отзывных кампаний NHTSA (api.nhtsa.gov) марку, модель и год, но не VIN, чтобы показать кампании по этой модели: не чаще раза в сутки или когда вы нажимаете «Обновить». Чтобы проверить по ним свой VIN, приложение копирует VIN в буфер обмена и открывает nhtsa.gov, где вы вставляете его сами.</p>
 
 <h3>2. Справочник кодов типа (наш сервер, Supabase, ЕС)</h3>
 <p>Чтобы лучше узнавать машины, приложение отправляет на наш сервер 4 символа VIN (код типа: он обозначает модель и мотор, а не вашу машину), модель, к которой он подошёл, привод (sDrive или xDrive), если он известен, источник (расшифровка или ваш выбор) и случайный номер устройства, который создаёт приложение. Из этого складывается общий справочник. Когда машина не узналась по VIN, приложение также спрашивает сервер об этих 4 символах, без номера устройства. В нём нет VIN, имени и ничего, что указывает на вас напрямую. Храним, пока справочник используется.</p>
