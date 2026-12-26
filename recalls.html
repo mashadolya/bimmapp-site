@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bimmapp recall statistics</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; margin: 24px 0; padding: 0; list-style: none }
+.nums li { margin: 0; border-top: 1px solid var(--line); padding-top: 12px }
+.nums b { display: block; font-size: 2rem; line-height: 1.2 }
+table { border-collapse: collapse; width: 100% }
+th, td { text-align: left; padding: 8px 8px 8px 0; border-bottom: 1px solid var(--line) }
+</style>
+</head>
+<body>
+<main>
+<nav><a href="index.html">Bimmapp</a> · <a href="privacy.html">Privacy Policy</a></nav>
+<h1>Open recalls found and fixed</h1>
+<p>Bimmapp shows owners of US-spec cars the NHTSA recall campaigns for their model, sends them to nhtsa.gov to check the VIN, and can remind them until an open recall is fixed.</p>
+<p id="state" role="status">Loading the totals…</p>
+<div id="data" hidden>
+<ul class="nums" id="nums"></ul>
+<div id="top" hidden>
+<h2>Recalls most often found open</h2>
+<table><thead><tr><th>NHTSA campaign</th><th>Found open</th><th>Fixed</th></tr></thead><tbody id="rows"></tbody></table>
+</div>
+</div>
+<h2>How we count</h2>
+<ul>
+<li>The numbers come only from owners who agreed to share them, so they do not describe all cars in the US.</li>
+<li>Every step is reported by the owner. We do not check it with dealers or NHTSA.</li>
+<li>A recall counts as fixed only if the owner had first found it open with a VIN check. Repairs made before that are left out.</li>
+<li>No VIN or name is collected.</li>
+<li>Totals appear once 30 cars are shared, and a campaign once it was found open on 10 cars.</li>
+<li>Fixed recalls are not a count of crashes prevented, and Bimmapp may not be the only reason a car was repaired.</li>
+</ul>
+<p>Bimmapp is an independent app, not affiliated with NHTSA or BMW AG.</p>
+</main>
+<script>
+{
+  // The app's public key: it can only call the functions open to everyone, such as these totals.
+  const SERVER = "https://mytbwvnvxvallifoouvp.supabase.co";
+  const KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im15dGJ3dm52eHZhbGxpZm9vdXZwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUwODc0NjAsImV4cCI6MjExMDY2MzQ2MH0.54vfzF5BG6XbCVsNpjY76gqSFqBFiOQuMdERlKLItj4";
+  const $ = (id) => document.getElementById(id);
+  const cell = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
+  const number = (value) => Number(value).toLocaleString("en-US");
+  fetch(SERVER + "/rest/v1/rpc/recall_totals", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", apikey: KEY, Authorization: "Bearer " + KEY },
+    body: "{}",
+  })
+    .then((answer) => (answer.ok ? answer.json() : Promise.reject(new Error(answer.status))))
+    .then((totals) => {
+      if (!totals.ready) {
+        $("state").textContent = "We are still collecting: the totals will appear once 30 cars are shared.";
+        return;
+      }
+      $("state").textContent = "As of " + new Date().toLocaleDateString("en-US", { dateStyle: "long" }) + ".";
+      for (const [value, label] of [
+        [totals.cars, "cars shared"],
+        [totals.carsChecked, "checked by VIN"],
+        [totals.foundOpen, "open recalls found"],
+        [totals.fixed, "of them fixed"],
+      ]) {
+        const item = document.createElement("li");
+        item.append(cell("b", number(value)), label);
+        $("nums").append(item);
+      }
+      for (const row of totals.campaigns) {
+        const line = document.createElement("tr");
+        line.append(cell("td", row.campaign), cell("td", number(row.found_open)), cell("td", number(row.fixed)));
+        $("rows").append(line);
+      }
+      $("top").hidden = totals.campaigns.length === 0;
+      $("data").hidden = false;
+    })
+    .catch(() => {
+      $("state").textContent = "The totals could not be loaded. Please try again later.";
+    });
+}
+</script>
+</body>
+</html>
